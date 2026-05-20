@@ -1,0 +1,43 @@
+# Dependencias
+node_modules/
+
+# Builds
+dist/
+build/
+lib/
+coverage/
+
+# Serverless
+.serverless/
+.webpack/
+.esbuild/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# AWS / credenciales
+.aws/
+credentials
+*.pem
+*.key
+*.crt
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+serverless-debug.log*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Archivos temporales
+*.log
+*.tmp
