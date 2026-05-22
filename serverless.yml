@@ -69,6 +69,25 @@ functions:
             type: CUSTOM
             authorizerId: !ImportValue ${self:provider.stage}-MainAuthorizerId
 
+  listReviewsByProduct:
+    name: taller-${self:provider.stage}-Reviews-ListByProduct
+    handler: src/handlers/listReviewsByProduct.listReviewsByProduct
+    events:
+      - http:
+          method: get
+          path: /reviews/product/{productId}
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - Authorization
+              - X-Api-Key
+              - X-Amz-Date
+              - X-Amz-Security-Token
+          authorizer:
+            type: CUSTOM
+            authorizerId: !ImportValue ${self:provider.stage}-MainAuthorizerId
+
   getProductReviewSummary:
     name: taller-${self:provider.stage}-Reviews-Summary
     handler: src/handlers/getProductReviewSummary.getProductReviewSummary
